@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFP AutoMate - Stop Chasing RFPs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0f1419;
+            --paper: #fdfcf9;
+            --accent: #c73e1d;
+            --muted: #8b7355;
+            --line: #e8e3db;
+            --highlight: #fff4e6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--ink);
+            background: var(--paper);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--paper);
+            border-bottom: 2px solid var(--line);
+            z-index: 1000;
+        }
+
+        .nav-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-try {
+            background: var(--accent);
+            color: white;
+            padding: 0.7rem 1.8rem;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            border: 2px solid var(--accent);
+        }
+
+        .btn-try:hover {
+            background: var(--ink);
+            border-color: var(--ink);
+        }
+
+        .hero {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 10rem 2rem 6rem;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-text h1 .highlight {
+            background: linear-gradient(120deg, var(--highlight) 0%, var(--highlight) 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 75%;
+        }
+
+        .hero-text p {
+            font-size: 1.15rem;
+            color: var(--muted);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            max-width: 540px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .btn-main {
+            background: var(--accent);
+            color: white;
+            padding: 1.1rem 2.5rem;
+            border: 2px solid var(--accent);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1.05rem;
+            transition: all 0.2s;
+        }
+
+        .btn-main:hover {
+            background: var(--ink);
+            border-color: var(--ink);
+        }
+
+        .btn-demo {
+            background: transparent;
+            color: var(--ink);
+            padding: 1.1rem 2.5rem;
+            border: 2px solid var(--ink);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1.05rem;
+            transition: all 0.2s;
+        }
+
+        .btn-demo:hover {
+            background: var(--ink);
+            color: white;
+        }
+
+        .hero-visual {
+            background: white;
+            border: 2px solid var(--line);
+            padding: 2rem;
+            position: relative;
+            box-shadow: 8px 8px 0 rgba(199, 62, 29, 0.1);
+        }
+
+        .visual-header {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--line);
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--line);
+        }
+
+        .rfp-item {
+            background: var(--paper);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .rfp-item:hover {
+            transform: translateX(8px);
+            box-shadow: 4px 4px 0 rgba(199, 62, 29, 0.1);
+        }
+
+        .rfp-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .rfp-badge {
+            display: inline-block;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 2px solid var(--ink);
+            margin-bottom: 0.75rem;
+        }
+
+        .rfp-badge.analyzing {
+            background: var(--highlight);
+            color: var(--ink);
+        }
+
+        .rfp-badge.ready {
+            background: var(--ink);
+            color: white;
+        }
+
+        .rfp-stats {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .section {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 7rem 2rem;
+            border-top: 2px solid var(--line);
+        }
+
+        .section-intro {
+            max-width: 700px;
+            margin-bottom: 5rem;
+        }
+
+        .section-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .section-intro p {
+            font-size: 1.15rem;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .capabilities {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .capability {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .capability:hover {
+            transform: translateY(-4px);
+        }
+
+        .capability-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .capability h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .capability p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .process {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .step:hover {
+            transform: scale(1.05);
+        }
+
+        .step-num {
+            width: 70px;
+            height: 70px;
+            background: var(--ink);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .step h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .step p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .dashboard-section {
+            background: white;
+            border: 2px solid var(--line);
+            padding: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .dash-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--line);
+        }
+
+        .dash-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.4rem;
+            border: 2px solid var(--line);
+            background: var(--paper);
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--muted);
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn.active {
+            background: var(--ink);
+            color: white;
+            border-color: var(--ink);
+        }
+
+        .filter-btn:hover:not(.active) {
+            border-color: var(--ink);
+        }
+
+        .pipeline-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .pipeline-table th {
+            text-align: left;
+            padding: 1rem;
+            background: var(--paper);
+            font-weight: 600;
+            border-bottom: 2px solid var(--line);
+            font-size: 0.95rem;
+        }
+
+        .pipeline-table td {
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .pipeline-table tbody tr {
+            transition: background 0.2s;
+        }
+
+        .pipeline-table tbody tr:hover {
+            background: var(--paper);
+        }
+
+        .pipeline-table tr.filtered-out {
+            display: none;
+        }
+
+        .score-badge {
+            display: inline-block;
+            padding: 0.3rem 0.9rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 2px solid;
+        }
+
+        .score-high {
+            background: var(--ink);
+            color: white;
+            border-color: var(--ink);
+        }
+
+        .score-med {
+            background: var(--highlight);
+            color: var(--ink);
+            border-color: var(--ink);
+        }
+
+        .review-btn {
+            padding: 0.6rem 1.4rem;
+            background: var(--accent);
+            color: white;
+            border: 2px solid var(--accent);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .review-btn:hover {
+            background: var(--ink);
+            border-color: var(--ink);
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .metric {
+            text-align: center;
+            padding: 2rem;
+            border: 2px solid var(--line);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .metric:hover {
+            border-color: var(--accent);
+            box-shadow: 4px 4px 0 rgba(199, 62, 29, 0.1);
+        }
+
+        .metric-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .cta-block {
+            background: var(--ink);
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .cta-block h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+        }
+
+        .cta-block p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .btn-cta {
+            background: var(--accent);
+            color: white;
+            padding: 1.2rem 3rem;
+            border: 2px solid var(--accent);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+
+        .btn-cta:hover {
+            background: white;
+            color: var(--ink);
+            border-color: white;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 20, 25, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 3rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            border: 2px solid var(--line);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--muted);
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--ink);
+        }
+
+        .modal-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+        }
+
+        .modal-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-section h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .modal-section p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            background: white;
+            border: 2px solid var(--line);
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.5rem;
+            box-shadow: 4px 4px 0 rgba(199, 62, 29, 0.1);
+            z-index: 3000;
+            transform: translateX(400px);
+            transition: transform 0.3s;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 64px;
+            height: 64px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            z-index: 1000;
+            line-height: 1;
+        }
+
+        .fab:hover {
+            background: var(--ink);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .capabilities, .process, .metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+
+            .section-intro h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner">
+            <div class="brand" onclick="scrollToTop()">RFP AutoMate</div>
+            <ul class="nav-links">
+                <li><a onclick="scrollToSection('features')">Features</a></li>
+                <li><a onclick="scrollToSection('workflow')">How It Works</a></li>
+                <li><a onclick="scrollToSection('dashboard')">Dashboard</a></li>
+            </ul>
+            <button class="btn-try" onclick="startTrial()">Try It Free</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Respond to <span class="highlight">10x More RFPs</span> Without Hiring</h1>
+            <p>Three AI agents scan portals, match products, and calculate pricing while you sleep. Your team reviews and submits—that's it.</p>
+            <div class="hero-actions">
+                <button class="btn-main" onclick="startTrial()">Start Free Trial</button>
+                <button class="btn-demo" onclick="scrollToSection('dashboard')">See It Work</button>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-header">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <div class="rfp-item" onclick="openRFPDetails(0)">
+                <div class="rfp-name">Industrial Equipment Supply - Q1 2026</div>
+                <span class="rfp-badge analyzing">Analyzing</span>
+                <div class="rfp-stats">
+                    <span>Match: 94%</span>
+                    <span>Value: $2.4M</span>
+                </div>
+            </div>
+            <div class="rfp-item" onclick="openRFPDetails(1)">
+                <div class="rfp-name">Power Systems Tender - Metro Project</div>
+                <span class="rfp-badge ready">Ready</span>
+                <div class="rfp-stats">
+                    <span>Match: 97%</span>
+                    <span>Value: $5.1M</span>
+                </div>
+            </div>
+            <div class="rfp-item" onclick="openRFPDetails(2)">
+                <div class="rfp-name">Testing Equipment Package - Phase 3</div>
+                <span class="rfp-badge analyzing">Processing</span>
+                <div class="rfp-stats">
+                    <span>Match: 88%</span>
+                    <span>Value: $1.8M</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="features">
+        <div class="section-intro">
+            <h2>Three Agents, Zero Busywork</h2>
+            <p>Sales, technical, and pricing agents work together. You get complete, ready-to-submit responses.</p>
+        </div>
+
+        <div class="capabilities">
+            <div class="capability" onclick="showFeatureInfo('discovery')">
+                <div class="capability-icon">🔍</div>
+                <h3>Auto Discovery</h3>
+                <p>Sales agent monitors procurement sites 24/7. Finds relevant RFPs based on your criteria and scores them by fit.</p>
+            </div>
+
+            <div class="capability" onclick="showFeatureInfo('matching')">
+                <div class="capability-icon">⚙️</div>
+                <h3>Product Matching</h3>
+                <p>Technical agent reads specs and matches your catalog. Returns SKUs with confidence scores—usually 90%+ accurate.</p>
+            </div>
+
+            <div class="capability" onclick="showFeatureInfo('pricing')">
+                <div class="capability-icon">💵</div>
+                <h3>Price Calculation</h3>
+                <p>Pricing agent runs the numbers: product costs, testing fees, shipping. Competitive quotes in minutes.</p>
+            </div>
+
+            <div class="capability" onclick="showFeatureInfo('orchestrator')">
+                <div class="capability-icon">📋</div>
+                <h3>Final Package</h3>
+                <p>Main orchestrator combines everything. One complete response with technical details and pricing breakdowns.</p>
+            </div>
+
+            <div class="capability" onclick="showFeatureInfo('validation')">
+                <div class="capability-icon">👤</div>
+                <h3>Human Review</h3>
+                <p>You validate recommendations through a simple dashboard. Override anything, add notes, keep control.</p>
+            </div>
+
+            <div class="capability" onclick="showFeatureInfo('analytics')">
+                <div class="capability-icon">📈</div>
+                <h3>Performance Tracking</h3>
+                <p>See win rates, response times, agent accuracy. Know which RFPs to chase and where to focus effort.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="workflow">
+        <div class="section-intro">
+            <h2>How It Actually Works</h2>
+            <p>Four steps from discovery to submission, mostly automated.</p>
+        </div>
+
+        <div class="process">
+            <div class="step" onclick="showWorkflowInfo(1)">
+                <div class="step-num">1</div>
+                <h4>Scan</h4>
+                <p>Sales agent watches target portals. Flags new RFPs matching your criteria.</p>
+            </div>
+
+            <div class="step" onclick="showWorkflowInfo(2)">
+                <div class="step-num">2</div>
+                <h4>Match</h4>
+                <p>Technical agent extracts specs, matches products from your catalog.</p>
+            </div>
+
+            <div class="step" onclick="showWorkflowInfo(3)">
+                <div class="step-num">3</div>
+                <h4>Price</h4>
+                <p>Pricing agent calculates competitive bid with all costs included.</p>
+            </div>
+
+            <div class="step" onclick="showWorkflowInfo(4)">
+                <div class="step-num">4</div>
+                <h4>Submit</h4>
+                <p>You review, validate, and submit with one click.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="dashboard">
+        <div class="section-intro">
+            <h2>Your Control Center</h2>
+            <p>See every RFP in one place. Filter, review, and manage your pipeline.</p>
+        </div>
+
+        <div class="dashboard-section">
+            <div class="dash-top">
+                <div class="dash-title">Active Pipeline</div>
+                <div class="filters">
+                    <button class="filter-btn active" onclick="filterRFPs('all')">All</button>
+                    <button class="filter-btn" onclick="filterRFPs('processing')">Processing</button>
+                    <button class="filter-btn" onclick="filterRFPs('ready')">Ready</button>
+                    <button class="filter-btn" onclick="filterRFPs('submitted')">Submitted</button>
+                </div>
+            </div>
+
+            <table class="pipeline-table">
+                <thead>
+                    <tr>
+                        <th>RFP Title</th>
+                        <th>Found</th>
+                        <th>Deadline</th>
+                        <th>Match</th>
+                        <th>Value</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="rfpTableBody">
+                    <tr data-status="ready">
+                        <td>Power Distribution Equipment - Phase 2</td>
+                        <td>2h ago</td>
+                        <td>Dec 28</td>
+                        <td><span class="score-badge score-high">97%</span></td>
+                        <td>$3.2M</td>
+                        <td><button class="review-btn" onclick="reviewRFP(this)">Review</button></td>
+                    </tr>
+                    <tr data-status="ready">
+                        <td>Industrial Testing Systems Package</td>
+                        <td>5h ago</td>
+                        <td>Jan 5</td>
+                        <td><span class="score-badge score-high">94%</span></td>
+                        <td>$1.9M</td>
+                        <td><button class="review-btn" onclick="reviewRFP(this)">Review</button></td>
+                    </tr>
+                    <tr data-status="processing">
+                        <td>Electrical Components Supply Contract</td>
+                        <td>1d ago</td>
+                        <td>Dec 22</td>
+                        <td><span class="score-badge score-med">86%</span></td>
+                        <td>$2.7M</td>
+                        <td><button class="review-btn" onclick="reviewRFP(this)">Review</button></td>
+                    </tr>
+                    <tr data-status="submitted">
+                        <td>Manufacturing Equipment Bid</td>
+                        <td>3d ago</td>
+                        <td>Dec 20</td>
+                        <td><span class="score-badge score-high">96%</span></td>
+                        <td>$4.5M</td>
+                        <td><button class="review-btn" onclick="reviewRFP(this)">View</button></td>
+                    </tr>
+                    <tr data-status="processing">
+                        <td>Logistics Infrastructure Project</td>
+                        <td>6h ago</td>
+                        <td>Jan 12</td>
+                        <td><span class="score-badge score-med">82%</span></td>
+                        <td>$3.8M</td>
+                        <td><button class="review-btn" onclick="reviewRFP(this)">Review</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="metrics">
+            <div class="metric" onclick="animateStat(this)">
+                <div class="metric-value" data-target="127">0</div>
+                <div class="metric-label">RFPs This Month</div>
+            </div>
+            <div class="metric" onclick="animateStat(this)">
+                <div class="metric-value" data-target="4.2">0</div>
+                <div class="metric-label">Avg Response (hrs)</div>
+            </div>
+            <div class="metric" onclick="animateStat(this)">
+                <div class="metric-value" data-target="92">0</div>
+                <div class="metric-label">Match Accuracy</div>
+            </div>
+            <div class="metric" onclick="animateStat(this)">
+                <div class="metric-value" data-target="68">0</div>
+                <div class="metric-label">Win Rate</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-block">
+        <h2>Stop Losing RFPs to Timing</h2>
+        <p>Join B2B companies automating their bid responses.</p>
+        <button class="btn-cta" onclick="startTrial()">Start Free Trial</button>
+    </section>
+
+    <button class="fab" onclick="addNewRFP()" title="Simulate New RFP Discovery">+</button>
+
+    <div id="modal" class="overlay">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="notification" class="toast"></div>
+
+    <script>
+        const rfpDatabase = [
+            {
+                title: "Industrial Equipment Supply - Q1 2026",
+                status: "Processing",
+                matchScore: 94,
+                value: "$2.4M",
+                deadline: "Dec 30, 2025",
+                description: "Supply of industrial equipment for manufacturing facility expansion",
+                products: ["SKU-1045", "SKU-2089", "SKU-3012"],
+                totalCost: "$1.8M"
+            },
+            {
+                title: "Power Systems Tender - Metro Project",
+                status: "Ready to Submit",
+                matchScore: 97,
+                value: "$5.1M",
+                deadline: "Jan 8, 2026",
+                description: "Power distribution systems for metropolitan railway expansion",
+                products: ["SKU-4521", "SKU-4522", "SKU-4523"],
+                totalCost: "$3.9M"
+            },
+            {
+                title: "Testing Equipment Package - Phase 3",
+                status: "Analyzing",
+                matchScore: 88,
+                value: "$1.8M",
+                deadline: "Jan 15, 2026",
+                description: "Quality testing equipment for production line upgrade",
+                products: ["SKU-7801", "SKU-7802"],
+                totalCost: "$1.4M"
+            }
+        ];
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                const offset = 80;
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - offset;
+                window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+            }
+        }
+
+        function startTrial() {
+            showNotification('Trial started! Check your email for setup instructions.');
+        }
+
+        function openRFPDetails(index) {
+            const rfp = rfpDatabase[index];
+            const modalContent = `
+                <h2>${rfp.title}</h2>
+                <div class="modal-section">
+                    <h4>Status</h4>
+                    <p>${rfp.status}</p>
+                </div>
+                <div class="modal-section">
+                    <h4>Match Score</h4>
+                    <p>${rfp.matchScore}% - High confidence match based on specifications</p>
+                </div>
+                <div class="modal-section">
+                    <h4>Estimated Value</h4>
+                    <p>${rfp.value}</p>
+                </div>
+                <div class="modal-section">
+                    <h4>Deadline</h4>
+                    <p>${rfp.deadline}</p>
+                </div>
+                <div class="modal-section">
+                    <h4>Description</h4>
+                    <p>${rfp.description}</p>
+                </div>
+                <div class="modal-section">
+                    <h4>Matched Products</h4>
+                    <p>${rfp.products.join(', ')}</p>
+                </div>
+                <div class="modal-section">
+                    <h4>Total Cost</h4>
+                    <p>${rfp.totalCost}</p>
+                </div>
+            `;
+            document.getElementById('modalBody').innerHTML = modalContent;
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        function showFeatureInfo(feature) {
+            const featureDetails = {
+                discovery: 'Sales Agent continuously scans procurement portals using configurable filters. It ranks opportunities by relevance and notifies you of high-value matches.',
+                matching: 'Technical Agent uses NLP to extract specifications and match against your product database. It provides confidence scores and alternative options.',
+                pricing: 'Pricing Agent calculates total bid amounts including base costs, testing requirements, shipping logistics, and margin targets.',
+                orchestrator: 'Main Orchestrator coordinates all three agents, resolves conflicts, and assembles the final response package with all supporting documentation.',
+                validation: 'Human reviewers can approve, reject, or modify any recommendation. The system learns from your decisions to improve future matches.',
+                analytics: 'Track performance metrics across all RFPs: win rates by category, response time trends, agent accuracy, and revenue pipeline forecasts.'
+            };
+            
+            const content = `
+                <h2>${feature.charAt(0).toUpperCase() + feature.slice(1)} Details</h2>
+                <div class="modal-section">
+                    <p>${featureDetails[feature]}</p>
+                </div>
+            `;
+            document.getElementById('modalBody').innerHTML = content;
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function showWorkflowInfo(step) {
+            const steps = {
+                1: 'Sales Agent runs scheduled scans of configured procurement websites. It extracts RFP details, evaluates against your qualification criteria, and ranks by strategic fit.',
+                2: 'Technical Agent parses requirement documents, identifies key specifications, and queries your product catalog. It generates match scores based on technical alignment.',
+                3: 'Pricing Agent retrieves current pricing data, calculates unit costs with volume discounts, adds testing and certification fees, includes shipping estimates, and applies your margin rules.',
+                4: 'The complete response appears in your dashboard for review. You can validate the match, adjust pricing, add notes, and submit directly to the procurement portal.'
+            };
+            
+            const content = `
+                <h2>Step ${step} Details</h2>
+                <div class="modal-section">
+                    <p>${steps[step]}</p>
+                </div>
+            `;
+            document.getElementById('modalBody').innerHTML = content;
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function filterRFPs(status) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const rows = document.querySelectorAll('.pipeline-table tbody tr');
+            rows.forEach(row => {
+                if (status === 'all') {
+                    row.classList.remove('filtered-out');
+                } else {
+                    if (row.dataset.status === status) {
+                        row.classList.remove('filtered-out');
+                    } else {
+                        row.classList.add('filtered-out');
+                    }
+                }
+            });
+        }
+
+        function reviewRFP(button) {
+            const row = button.closest('tr');
+            const title = row.cells[0].textContent;
+            showNotification(`Opening detailed review for: ${title}`);
+        }
+
+        function animateStat(card) {
+            const valueElement = card.querySelector('.metric-value');
+            const target = parseFloat(valueElement.dataset.target);
+            const duration = 2000;
+            const steps = 60;
+            const increment = target / steps;
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    valueElement.textContent = target % 1 === 0 ? target : target.toFixed(1);
+                    clearInterval(timer);
+                } else {
+                    valueElement.textContent = current % 1 === 0 ? Math.floor(current) : current.toFixed(1);
+                }
+            }, duration / steps);
+        }
+
+        function addNewRFP() {
+            const titles = [
+                "Medical Equipment Supply - Regional Hospital",
+                "Transportation Infrastructure Bid",
+                "IT Hardware Procurement - Gov Contract",
+                "Construction Materials Package"
+            ];
+            const randomTitle = titles[Math.floor(Math.random() * titles.length)];
+            showNotification(`New RFP discovered: ${randomTitle}`);
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') {
+                closeModal();
+            }
+        });
+
+        window.addEventListener('load', () => {
+            const metrics = document.querySelectorAll('.metric');
+            metrics.forEach(card => animateStat(card));
+        });
+    </script>
+</body>
+</html>
